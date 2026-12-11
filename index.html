@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10141c" />
+    <meta name="description" content="A fast, private JSON and JSONC validator, formatter, and minifier." />
+    <title>JSONLint — Validate and format JSON</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="JSONLint home">
+          <span class="brand-mark">{ }</span>
+          <span>JSON<span class="brand-light">Lint</span></span>
+        </a>
+        <span class="privacy-note"><span class="privacy-dot"></span> Runs privately in your browser</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div>
+            <p class="eyebrow">JSON TOOLKIT</p>
+            <h1>Make sense of your JSON.</h1>
+            <p class="subtitle">Validate, fix, and format JSON or JSONC. Your data never leaves this device.</p>
+          </div>
+          <div class="intro-badge"><span>⚡</span> Instant diagnostics</div>
+        </section>
+
+        <section class="workspace" aria-label="JSON editor and diagnostics">
+          <div class="editor-column">
+            <div class="panel-heading">
+              <div class="panel-title"><span class="file-icon">▤</span> INPUT <span id="char-count" class="muted-count">0 characters</span></div>
+              <div class="editor-actions">
+                <button id="sample-button" class="text-button" type="button">Load sample</button>
+                <label class="icon-button upload-button" for="file-input" title="Open a JSON file" aria-label="Open a JSON file">↑</label>
+                <input id="file-input" type="file" accept=".json,.jsonc,.txt,application/json,text/plain" hidden />
+                <button id="clear-button" class="icon-button" type="button" title="Clear input" aria-label="Clear input">×</button>
+              </div>
+            </div>
+            <label class="visually-hidden" for="json-input">JSON or JSONC input</label>
+            <textarea id="json-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder='Paste JSON here…&#10;&#10;{&#10;  "hello": "world"&#10;}'></textarea>
+            <div class="editor-footer">
+              <span><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> to validate</span>
+              <span id="editor-message" class="editor-message" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="results-column">
+            <div class="panel-heading">
+              <div class="panel-title"><span class="result-icon">✓</span> RESULTS</div>
+              <span id="duration" class="duration"></span>
+            </div>
+            <div id="result-summary" class="result-summary idle" role="status" aria-live="polite">
+              <span class="summary-icon">⌁</span>
+              <span><strong>Ready to validate</strong><small>Enter JSON to see results</small></span>
+            </div>
+            <div id="diagnostics" class="diagnostics" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="toolbar" aria-label="JSON options and actions">
+          <div class="options">
+            <label>Syntax
+              <select id="mode-select" aria-label="JSON syntax">
+                <option value="strict">Strict JSON</option>
+                <option value="jsonc">JSONC (comments)</option>
+              </select>
+            </label>
+            <label>Duplicate keys
+              <select id="duplicate-select" aria-label="Duplicate key behavior">
+                <option value="warn">Warn</option>
+                <option value="error">Error</option>
+                <option value="allow">Allow</option>
+              </select>
+            </label>
+            <label>Indent
+              <select id="indent-select" aria-label="Formatted output indentation">
+                <option value="2">2 spaces</option>
+                <option value="4">4 spaces</option>
+                <option value="tab">Tab</option>
+                <option value="0">Minified</option>
+              </select>
+            </label>
+            <label class="depth-option">Max depth
+              <input id="depth-input" type="number" min="1" max="4096" value="512" />
+            </label>
+          </div>
+          <div class="action-buttons">
+            <button id="minify-button" class="secondary-button" type="button">Minify</button>
+            <button id="copy-button" class="secondary-button" type="button">Copy formatted</button>
+            <button id="format-button" class="primary-button" type="button"><span>✦</span> Format JSON</button>
+          </div>
+        </section>
+        <p class="footnote">Powered by <a href="https://github.com/toddynho/jsonlint-core" target="_blank" rel="noreferrer">@jsonlint/core</a>. Validation and formatting run locally in your browser.</p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
